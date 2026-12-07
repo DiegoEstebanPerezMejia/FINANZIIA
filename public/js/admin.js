@@ -30,7 +30,7 @@ async function loadStats() {
       tile('Tokens de IA (30 d)', fmtNum(s.ia.entrada + s.ia.salida)),
     ].join('');
     document.getElementById('statNotes').innerHTML =
-      `IA: <span class="badge ${s.ia.configurada ? 'on' : 'off'}">${s.ia.configurada ? 'configurada' : 'sin configurar'}</span>${s.ia.proveedor ? ' (' + esc(s.ia.proveedor) + ' · ' + esc(s.ia.modelo) + (s.ia.vision ? '' : ' · sin lectura de imágenes') + ')' : ''} · ` +
+      `IA: <span class="badge ${s.ia.configurada ? 'on' : 'off'}">${s.ia.configurada ? 'configurada' : 'sin configurar'}</span>${s.ia.proveedor ? ' (' + esc(s.ia.proveedor) + ' · ' + esc(s.ia.modelo) + ')' : ''} · ` +
       `Límite diario de IA por usuario: ${s.ia.limiteDiario} llamadas`;
 
     if (actChart) actChart.destroy();

@@ -26,8 +26,8 @@ const METRIC_LABELS = {
   document.querySelectorAll('#tabs button').forEach((b) => { b.onclick = () => showTab(b.dataset.tab); });
   window.appState.me = me;
   try { window.appState.config = await api('/api/config'); } catch { /* usa valores por defecto */ }
-  if (!window.appState.config.ai || !window.appState.config.vision) {
-    document.getElementById('ocrNote').textContent = 'Las imágenes y los PDF escaneados requieren un modelo de IA con lectura de imágenes, que no está activo en este sitio. Usa Excel, CSV o PDF con texto.';
+  if (!window.appState.config.ai) {
+    document.getElementById('ocrNote').textContent = 'Las imágenes y los PDF escaneados requieren la lectura con IA (Gemini), que no está activada en este sitio. Usa Excel, CSV o PDF con texto.';
   }
 
   await buildQuestionnaire();
