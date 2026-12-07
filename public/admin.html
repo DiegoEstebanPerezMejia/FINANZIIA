@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Finanzia · Administración</title>
+  <link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="top">
+    <span class="brandwrap"><a class="brand" href="/" aria-label="Finanzia"><img src="/img/logo-mark.svg" alt="" width="34" height="34"><span>Finanzia</span></a><span class="brand-tag">Administración</span></span>
+    <span class="who">
+      <span id="who"></span>
+      <button class="btn secondary small" id="outBtn">Salir</button>
+    </span>
+  </header>
+  <main>
+    <div class="card">
+      <h2>Resumen del sistema</h2>
+      <div class="kpis" id="statTiles"></div>
+      <div id="statNotes" class="small" style="margin-top:.75rem"></div>
+    </div>
+    <div class="card">
+      <h2>Actividad de los últimos 14 días</h2>
+      <canvas id="actChart" height="90"></canvas>
+    </div>
+    <div class="card">
+      <h2>Uso de IA (últimos 30 días)</h2>
+      <p class="small" id="aiInfo"></p>
+      <div id="aiTop"></div>
+    </div>
+
+    <div class="card">
+      <h2>Crear usuario</h2>
+      <form id="cForm">
+        <div class="row">
+          <div><label for="c_username">Usuario</label><input id="c_username" required minlength="3" autocomplete="off"></div>
+          <div><label for="c_password">Contraseña (mín. 8)</label><input id="c_password" type="text" required minlength="8" autocomplete="off"></div>
+          <div><label for="c_company">Empresa</label><input id="c_company" autocomplete="off"></div>
+          <div><label for="c_role">Rol</label>
+            <select id="c_role"><option value="user">Usuario (empresa)</option><option value="admin">Administrador</option></select>
+          </div>
+        </div>
+        <div class="msg" id="cMsg" hidden></div>
+        <button class="btn" style="margin-top:1rem">Crear usuario</button>
+      </form>
+    </div>
+    <div class="card">
+      <h2>Usuarios</h2>
+      <div id="users"></div>
+    </div>
+
+    <div class="card">
+      <h2>Rangos de referencia por sector</h2>
+      <p class="small">Se usan en la tabla «Comparación con tu sector». Son valores orientativos de partida; ajústalos con datos en los que confíes. Cambios al guardar cada fila.</p>
+      <label for="bSector">Sector</label>
+      <select id="bSector" style="max-width:320px"></select>
+      <div id="bTable" style="margin-top:.75rem"></div>
+      <div class="msg" id="bMsg" hidden></div>
+    </div>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Finanzia · Mi empresa</title>
+  <link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/" aria-label="Finanzia"><img src="/img/logo-mark.svg" alt="" width="34" height="34"><span>Finanzia</span></a>
+    <span class="who">
+      <span id="who"></span>
+      <button class="btn secondary small" id="accBtn">Mi cuenta</button>
+      <button class="btn secondary small" id="pwBtn">Contraseña</button>
+      <button class="btn secondary small" id="outBtn">Salir</button>
+    </span>
+  </header>
+  <main>
+    <div class="tabs" id="tabs" role="tablist">
+      <button data-tab="q" class="active">1. Cuestionario</button>
+      <button data-tab="d">2. Estados financieros</button>
+      <button data-tab="a">3. Análisis</button>
+      <button data-tab="s">Simulador</button>
+      <button data-tab="h">Historial</button>
+      <button data-tab="p">Plan de acción</button>
+      <button data-tab="c">Asistente IA</button>
+    </div>
+
+    <section id="tab-q">
+      <form class="card" id="qForm"></form>
+    </section>
+
+    <section id="tab-d" hidden>
+      <div class="card">
+        <h2>Subir estado financiero</h2>
+        <p class="small">Acepta Excel (.xlsx, .xls), CSV, PDF, TXT e imágenes/fotos (.png, .jpg, .webp), máx. 10 MB. El sistema detecta automáticamente cifras clave (ingresos, utilidades, activos, pasivos, capital, etc.). La primera columna numérica se toma como el periodo más reciente.</p>
+        <p class="small" id="ocrNote">Las imágenes y los PDF escaneados se leen con IA: el archivo se envía al proveedor de IA únicamente para extraer las cifras.</p>
+        <form id="dForm">
+          <div class="row">
+            <div>
+              <label for="doc_type">Tipo de documento</label>
+              <select id="doc_type" name="doc_type">
+                <option value="estado_resultados">Estado de resultados</option>
+                <option value="balance_general">Balance general</option>
+                <option value="otro">Otro</option>
+              </select>
+            </div>
+            <div>
+              <label for="period">Periodo (opcional)</label>
+              <input id="period" name="period" placeholder="Ej. 2025 o Ene–Dic 2025">
+            </div>
+            <div>
+              <label for="file">Archivo</label>
+              <input id="file" name="file" type="file" accept=".xlsx,.xls,.csv,.tsv,.pdf,.txt,.ods,.png,.jpg,.jpeg,.webp" required>
+            </div>
+          </div>
+          <div class="msg" id="dMsg" hidden></div>
+          <button class="btn" id="dBtn" style="margin-top:1rem">Subir y procesar</button>
+        </form>
+      </div>
+      <div class="card">
+        <h2>Documentos cargados</h2>
+        <div id="docs"></div>
+      </div>
+    </section>
+
+    <section id="tab-a" hidden>
+      <div class="card">
+        <h2>Generar análisis</h2>
+        <p class="small">Usa tus respuestas del cuestionario y las cifras detectadas en tus documentos para calcular indicadores, proyectar 6 meses y generar recomendaciones.</p>
+        <button class="btn" id="aBtn">Generar análisis ahora</button>
+        <div class="msg" id="aMsg" hidden></div>
+      </div>
+      <div id="result"></div>
+    </section>
+
+    <section id="tab-s" hidden>
+      <div class="card">
+        <h2>Simulador: ¿qué pasaría si...?</h2>
+        <p class="small">Mueve los controles y mira al instante cómo cambiarían tu flujo, tu caja y tus indicadores. No modifica tus datos reales; es solo una estimación a partir de tu último cuestionario y documentos.</p>
+        <div class="presets" id="presets"></div>
+        <div id="simControls"></div>
+        <button class="btn secondary small" id="simReset" type="button">Restablecer</button>
+        <div class="msg" id="simMsg" hidden></div>
+      </div>
+      <div id="simResult"></div>
+    </section>
+
+    <section id="tab-h" hidden>
+      <div class="card">
+        <h2>Evolución de tu salud financiera</h2>
+        <div id="histEmpty" class="small" hidden>Aún no tienes análisis guardados. Genera uno en la pestaña "Análisis".</div>
+        <canvas id="histChart" height="110"></canvas>
+      </div>
+      <div class="card">
+        <h2>Historial de análisis</h2>
+        <p class="small">Marca dos análisis para compararlos lado a lado.</p>
+        <div id="histList"></div>
+        <button class="btn small" id="cmpBtn" type="button" disabled>Comparar seleccionados</button>
+      </div>
+      <div id="histCompare"></div>
+    </section>
+
+    <section id="tab-p" hidden>
+      <div class="card">
+        <h2>Plan de acción</h2>
+        <p class="small">Convierte las recomendaciones en tareas con fecha y marca las que ya hiciste. En tu siguiente análisis verás cómo se movió tu puntaje.</p>
+        <div class="progress" id="planProgress" hidden><div class="bar"><span id="planBar"></span></div><span class="small" id="planProgressText"></span></div>
+        <button class="btn" id="planFromBtn" type="button">Crear plan desde mi último análisis</button>
+        <div class="msg" id="planMsg" hidden></div>
+      </div>
+      <div class="card">
+        <h3>Agregar acción</h3>
+        <form id="planForm" class="row">
+          <div style="flex:3 1 260px"><label for="pl_title">Acción</label><input id="pl_title" maxlength="200" required></div>
+          <div><label for="pl_due">Fecha límite</label><input id="pl_due" type="date"></div>
+          <div><label for="pl_prio">Prioridad</label><select id="pl_prio"><option value="alta">Alta</option><option value="media" selected>Media</option><option value="baja">Baja</option></select></div>
+          <div style="flex:0 0 auto"><button class="btn">Agregar</button></div>
+        </form>
+      </div>
+      <div class="card"><div id="planList"></div></div>
+    </section>
+
+    <section id="tab-c" hidden>
+      <div class="card">
+        <h2>Asistente financiero</h2>
+        <p class="small">Pregunta sobre tus números. Responde con base en tu último análisis. Es una guía orientativa, no sustituye a un contador.</p>
+        <div id="chatBox" class="chat" aria-live="polite"></div>
+        <div class="chips" id="chatChips"></div>
+        <form id="chatForm" class="chat-form">
+          <input id="chatInput" maxlength="1500" placeholder="Escribe tu pregunta…" autocomplete="off" required>
+          <button class="btn" id="chatSend">Enviar</button>
+        </form>
+        <div class="msg" id="chatMsg" hidden></div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="pwDlg" class="card" style="max-width:360px">
+    <form id="pwForm" method="dialog">
+      <h2>Cambiar contraseña</h2>
+      <label for="pwCur">Contraseña actual</label>
+      <input id="pwCur" type="password" autocomplete="current-password" required>
+      <label for="pwNew">Nueva contraseña (mín. 8 caracteres)</label>
+      <input id="pwNew" type="password" autocomplete="new-password" minlength="8" required>
+      <div class="msg" id="pwMsg" hidden></div>
+      <div style="display:flex;gap:.5rem;margin-top:1rem">
+        <button class="btn" id="pwSave" type="button">Guardar</button>
+        <button class="btn secondary" id="pwCancel" type="button">Cerrar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="accDlg" class="card" style="max-width:400px">
+    <form id="accForm" method="dialog">
+      <h2>Mi cuenta</h2>
+      <label for="accCompany">Nombre de la empresa</label>
+      <input id="accCompany" maxlength="120" required>
+      <div class="help">Si olvidas tu contraseña, pídele al administrador que la restablezca.</div>
+      <div class="msg" id="accMsg" hidden></div>
+      <div style="display:flex;gap:.5rem;margin-top:1rem">
+        <button class="btn" id="accSave" type="button">Guardar</button>
+        <button class="btn secondary" id="accCancel" type="button">Cerrar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/app.js"></script>
+  <script src="/js/sim.js"></script>
+  <script src="/js/history.js"></script>
+  <script src="/js/plan.js"></script>
+  <script src="/js/chat.js"></script>
+  <script src="/js/account.js"></script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Finanzia · Iniciar sesión</title>
+  <link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div class="center-wrap">
+    <form class="card login" id="form" autocomplete="on">
+      <img class="login-logo" src="/img/logo.svg" alt="Finanzia" width="210" height="50">
+      <p class="small" style="text-align:center">Análisis y predicciones financieras para tu negocio.</p>
+      <label for="username">Usuario</label>
+      <input id="username" name="username" autocomplete="username" required autofocus>
+      <label for="password">Contraseña</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required>
+      <div class="msg err" id="msg" hidden></div>
+      <button class="btn" style="width:100%;margin-top:1rem" id="go">Entrar</button>
+      <p class="small" style="margin:.75rem 0 0;text-align:center">¿Olvidaste tu contraseña? Pídele al administrador que la restablezca.</p>
+      <p class="small" style="margin-top:1rem;text-align:center" id="regLink">¿No tienes cuenta? <a href="/register.html">Crea una gratis</a></p>
+    </form>
+  </div>
+  <script src="/js/common.js"></script>
+  <script src="/js/login.js"></script>
+</body>
+</html>
