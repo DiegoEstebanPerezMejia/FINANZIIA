@@ -3,7 +3,7 @@ const express = require('express');
 const db = require('../db');
 const { wrap } = require('../util');
 const { BENCH_META } = require('../analysis');
-const { aiEnabled, aiVision } = require('../ai');
+const { aiEnabled } = require('../ai');
 const providers = require('../ai-providers');
 
 const router = express.Router();
@@ -43,7 +43,7 @@ router.get(
       usuarios: users.rows[0],
       analisis: analyses.rows[0],
       documentos: docs.rows[0].total,
-      ia: { ...ia.rows[0], porTipo: iaKinds.rows, configurada: aiEnabled(), proveedor: providers.current()?.name || null, modelo: providers.current()?.model || null, vision: aiVision(), limiteDiario: Number(process.env.AI_DAILY_LIMIT || 40) },
+      ia: { ...ia.rows[0], porTipo: iaKinds.rows, configurada: aiEnabled(), proveedor: providers.current()?.name || null, modelo: providers.current()?.model || null, limiteDiario: Number(process.env.AI_DAILY_LIMIT || 40) },
       topIA: top.rows,
       serie: series.rows,
     });
