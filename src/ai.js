@@ -1,4 +1,4 @@
-// Integración con un modelo de IA (opcional; gratuito o de pago, ver ai-providers.js). Sin proveedor configurado, todas las funciones de IA
+// Integración con Google Gemini (opcional, ver ai-providers.js). Sin proveedor configurado, todas las funciones de IA
 // devuelven un error controlado y el resto del sistema sigue funcionando con el análisis numérico.
 // Cada llamada se registra en ai_usage para métricas y para el límite diario por usuario.
 
@@ -8,7 +8,6 @@ const providers = require('./ai-providers');
 const DAILY_LIMIT = Number(process.env.AI_DAILY_LIMIT || 40);
 
 const aiEnabled = () => !!providers.current();
-const aiVision = () => !!providers.current()?.vision;
 
 const ERROR_MESSAGES = {
   no_key: 'La IA no está configurada en este sitio.',
@@ -16,7 +15,6 @@ const ERROR_MESSAGES = {
   limit: 'Alcanzaste el límite diario de uso de IA. Intenta de nuevo mañana.',
   api: 'No se pudo obtener respuesta de la IA. Intenta de nuevo en unos minutos.',
   parse: 'La IA no pudo leer el documento. Prueba con un archivo más claro o en Excel/CSV.',
-  no_vision: 'El modelo de IA configurado no lee imágenes ni PDF escaneados. Sube un Excel, CSV o PDF con texto.',
 };
 
 const METRIC_KEYS = [
@@ -25,10 +23,9 @@ const METRIC_KEYS = [
   'pasivoCirculante', 'pasivoTotal', 'capital',
 ];
 
-async function checkAllowed(userId, needsVision) {
+async function checkAllowed(userId) {
   const p = providers.current();
   if (!p) return 'no_key';
-  if (needsVision && !p.vision) return 'no_vision';
   const u = await db.query('SELECT ai_blocked FROM users WHERE id=$1', [userId]);
   if (u.rows[0]?.ai_blocked) return 'blocked';
   const c = await db.query(
@@ -40,8 +37,8 @@ async function checkAllowed(userId, needsVision) {
 }
 
 // Mensajes neutrales: content es texto o una lista [{type:'file', mime, data(base64)}, {type:'text', text}].
-async function callModel({ userId, kind, system, messages, maxTokens = 1800, timeoutMs = 60000, needsVision = false }) {
-  const blocked = await checkAllowed(userId, needsVision);
+async function callModel({ userId, kind, system, messages, maxTokens = 1800, timeoutMs = 60000 }) {
+  const blocked = await checkAllowed(userId);
   if (blocked) return { text: null, error: blocked };
   const p = providers.current();
 
@@ -150,7 +147,6 @@ async function aiExtract({ userId, buffer, mime }) {
     messages: [{ role: 'user', content: [block, { type: 'text', text: prompt }] }],
     maxTokens: 600,
     timeoutMs: 90000,
-    needsVision: true,
   });
   if (error) return { metrics: null, error };
 
@@ -167,4 +163,4 @@ async function aiExtract({ userId, buffer, mime }) {
   return { metrics, error: null };
 }
 
-module.exports = { aiNarrative, aiChat, aiExtract, aiEnabled, aiVision, ERROR_MESSAGES, METRIC_KEYS };
+module.exports = { aiNarrative, aiChat, aiExtract, aiEnabled, ERROR_MESSAGES, METRIC_KEYS };

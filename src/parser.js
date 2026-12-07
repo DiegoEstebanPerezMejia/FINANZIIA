@@ -114,11 +114,10 @@ function fromText(text) {
 
 const IMAGE_MIME = { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', webp: 'image/webp' };
 
-// Lee con IA (visión). Requiere un modelo de IA con visión; lanza errores en español listos para mostrar.
+// Lee con IA (visión). Requiere GEMINI_API_KEY; lanza errores en español listos para mostrar.
 async function viaAI(file, mime, ctx, reason) {
   const ai = require('./ai');
   if (!ai.aiEnabled()) throw new Error(reason + ' La lectura con IA no está configurada en este sitio.');
-  if (!ai.aiVision()) throw new Error(reason + ' ' + ai.ERROR_MESSAGES.no_vision);
   const { metrics, error } = await ai.aiExtract({ userId: ctx.userId, buffer: file.buffer, mime });
   if (error) throw new Error(ai.ERROR_MESSAGES[error] || ai.ERROR_MESSAGES.api);
   return { metrics, text: 'Cifras leídas con IA a partir de un documento escaneado o imagen.', viaAI: true };
@@ -142,7 +141,7 @@ async function parseDocument(file, ctx = {}) {
     result = fromText(data.text);
     const metrics = collect(result.entries);
     // PDF con texto pero con un formato que el lector no reconoció: se intenta con IA si está disponible
-    if (!Object.keys(metrics).length && require('./ai').aiVision()) {
+    if (!Object.keys(metrics).length && require('./ai').aiEnabled()) {
       try { return await viaAI(file, 'application/pdf', ctx, ''); } catch { /* se queda con el resultado vacío */ }
     }
     return { metrics, text: result.text };
