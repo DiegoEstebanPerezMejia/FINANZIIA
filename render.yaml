@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: finpredict-pyme
+    name: finanzia
     runtime: node
     plan: free
     buildCommand: npm install
