@@ -12,7 +12,7 @@ const { issueToken, clearToken, requireAuth, requireAdmin } = require('./src/aut
 const { QUESTIONS } = require('./src/questions');
 const { parseDocument } = require('./src/parser');
 const { runAnalysis } = require('./src/analysis');
-const { aiNarrative, aiEnabled, aiVision, ERROR_MESSAGES } = require('./src/ai');
+const { aiNarrative, aiEnabled, ERROR_MESSAGES } = require('./src/ai');
 const { wrap } = require('./src/util');
 const { loadContext, sectorComparison, buildFollowup } = require('./src/services');
 
@@ -72,7 +72,7 @@ app.post(
   })
 );
 
-app.get('/api/config', (req, res) => res.json({ registration: REGISTRATION_OPEN, ai: aiEnabled(), vision: aiVision() }));
+app.get('/api/config', (req, res) => res.json({ registration: REGISTRATION_OPEN, ai: aiEnabled() }));
 
 // Registro público: siempre crea cuentas con rol "user" (el rol nunca viene del cliente)
 app.post(

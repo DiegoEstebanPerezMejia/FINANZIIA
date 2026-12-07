@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: finanzia
+    name: finpredict-pyme
     runtime: node
     plan: free
     buildCommand: npm install
@@ -23,13 +23,7 @@ services:
         value: "true"
       - key: GEMINI_API_KEY
         sync: false
-      - key: AI_PROVIDER
-        sync: false
-      - key: AI_MODEL
-        sync: false
-      - key: ANTHROPIC_API_KEY
-        sync: false
       - key: AI_DAILY_LIMIT
         value: "40"
-      - key: ANTHROPIC_MODEL
-        value: claude-sonnet-5-5
+      - key: AI_MODEL
+        value: gemini-3.5-flash-lite
