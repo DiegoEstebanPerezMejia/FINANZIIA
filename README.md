@@ -10,7 +10,6 @@ Sistema web para análisis y predicciones financieras de pequeñas empresas.
 
 **Cuentas y acceso**
 - Inicio de sesión con roles usuario y administrador (cookie `httpOnly`, contraseñas con bcrypt, límite de intentos).
-- Registro público en `/register.html` (siempre rol usuario; límite por conexión y campo trampa contra bots). Se puede cerrar con `ALLOW_REGISTRATION=false`.
 - Si un usuario olvida su contraseña, el administrador la restablece desde su panel.
 - «Mi cuenta»: nombre de la empresa.
 
