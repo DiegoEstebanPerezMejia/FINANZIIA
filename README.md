@@ -17,7 +17,7 @@ Sistema web para análisis y predicciones financieras de pequeñas empresas.
 - Cuestionario financiero y carga de estados financieros (Excel, CSV, PDF, TXT, y fotos/PDF escaneados leídos con IA).
 - Razones financieras, proyección de ventas y caja a 6 meses en 3 escenarios, puntaje de salud 0–100 y alertas con una acción sugerida cada una.
 - Comparación con rangos de referencia del sector (orientativos, editables por el administrador).
-- Narrativa y recomendaciones con IA (opcional: con `GEMINI_API_KEY`; ver `GUIA_GEMINI.md`).
+- Narrativa y recomendaciones con IA.
 
 **Interactividad**
 - **Simulador «¿qué pasaría si…?»**: precios, volumen, costos, gastos fijos y días de cobro; recalcula indicadores y caja al instante sin tocar tus datos.
@@ -44,8 +44,8 @@ src/questions.js     Definición del cuestionario
 src/parser.js        Lectura de Excel/CSV/PDF/TXT/imágenes y detección de cifras
 src/analysis.js      Razones, proyección, puntaje, alertas, simulador y comparación con el sector
 src/ai-providers.js  Proveedor de IA (Gemini)
-src/ai.js            IA (opcional): narrativa, chat y lectura de imágenes, con registro de uso y límites
-src/services.js     Contexto del usuario, sector y seguimiento entre análisis
+src/ai.js            IA: narrativa, chat y lectura de imágenes, con registro de uso y límites
+src/services.js      Contexto del usuario, sector y seguimiento entre análisis
 src/routes/          Cuenta, herramientas (simulador, chat, plan) y administración
 public/              Interfaz (acceso, usuario, informe imprimible, administrador)
 ```
