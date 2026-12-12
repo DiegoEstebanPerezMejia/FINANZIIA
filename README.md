@@ -4,7 +4,7 @@
 
 Sistema web para análisis y predicciones financieras de pequeñas empresas.
 
-**Stack:** Node.js + Express · PostgreSQL en Neon · Chart.js · despliegue en Render · IA opcional (Google Gemini, con nivel gratuito).
+**Stack:** Node.js + Express · PostgreSQL en Neon · Chart.js · despliegue en Render · IA (Google Gemini).
 
 ## Funcionalidades
 
@@ -35,30 +35,6 @@ Sistema web para análisis y predicciones financieras de pequeñas empresas.
 - Control de abuso: límite diario de IA por usuario y bloqueo de IA por cuenta.
 - Edición de los rangos de referencia por sector.
 
-## Ejecución local
-
-```bash
-npm install
-cp .env.example .env     # edita DATABASE_URL, JWT_SECRET y ADMIN_PASSWORD
-npm start                # http://localhost:3000
-```
-
-Las tablas se crean automáticamente al arrancar y el administrador inicial se crea con `ADMIN_USER` / `ADMIN_PASSWORD`.
-
-## Neon (base de datos)
-
-1. Crea un proyecto en https://neon.tech.
-2. Copia la *connection string* (incluye `sslmode=require`) y úsala como `DATABASE_URL`.
-
-## Despliegue en Render
-
-1. Sube esta carpeta a un repositorio de GitHub.
-2. En Render: **New → Blueprint** y selecciona el repositorio (usa `render.yaml`), o **New → Web Service** con build `npm install` y start `npm start`.
-3. Configura las variables de entorno: `DATABASE_URL`, `ADMIN_PASSWORD` (y opcionalmente `GEMINI_API_KEY`). `JWT_SECRET` se genera solo con el blueprint.
-4. Entra a la URL de Render con el usuario `admin` y cambia la contraseña inicial.
-
-> En el plan gratuito de Render el servicio se suspende por inactividad y tarda unos segundos en despertar. Los archivos subidos **no** se guardan en disco: solo se almacenan las cifras extraídas y un extracto de texto en Neon.
-
 ## Estructura
 
 ```
@@ -74,12 +50,3 @@ src/services.js     Contexto del usuario, sector y seguimiento entre análisis
 src/routes/          Cuenta, herramientas (simulador, chat, plan) y administración
 public/              Interfaz (acceso, usuario, informe imprimible, administrador)
 ```
-
-## Notas y límites
-
-- Los PDF escaneados y las fotos se leen con IA (requiere `GEMINI_API_KEY`); el archivo se envía a Google solo para extraer las cifras. Sin IA, usa Excel/CSV o PDF con texto.
-- Los rangos de referencia por sector son reglas generales orientativas, no estadísticas oficiales: ajústalos con datos en los que confíes.
-- La IA gratuita se configura con `GUIA_GEMINI.md`. Los niveles gratuitos tienen límites que cambian y pueden usar tus datos para mejorar sus productos: revisa los términos. `AI_DAILY_LIMIT` y el bloqueo por cuenta ayudan a controlar el gasto.
-- Al actualizar una base existente, las tablas y columnas nuevas se crean solas al arrancar.
-- La detección de cifras se basa en etiquetas en español/inglés (p. ej. "Ventas netas", "Utilidad neta", "Total activo"). Toma la primera columna numérica como periodo más reciente.
-- Las proyecciones son orientativas y no sustituyen asesoría contable o financiera.
