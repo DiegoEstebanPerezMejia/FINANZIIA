@@ -4,6 +4,8 @@
 
 Sistema web para análisis y predicciones financieras de pequeñas empresas.
 
+https://finanzia-k5km.onrender.com/login.html
+
 **Stack:** Node.js + Express · PostgreSQL en Neon · Chart.js · despliegue en Render · IA (Google Gemini).
 
 ## Funcionalidades
