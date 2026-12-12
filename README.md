@@ -9,7 +9,7 @@ Sistema web para análisis y predicciones financieras de pequeñas empresas.
 ## Funcionalidades
 
 **Cuentas y acceso**
-- Inicio de sesión con roles usuario y administrador (cookie `httpOnly`, contraseñas con bcrypt, límite de intentos).
+- Inicio de sesión con roles usuario y administrador.
 - Si un usuario olvida su contraseña, el administrador la restablece desde su panel.
 - «Mi cuenta»: nombre de la empresa.
 
